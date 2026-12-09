@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Shield, LogOut, Upload, FileText, Search, History, Settings, Mail, CheckCircle, XCircle, Key, Eye, EyeOff, Server, Clock, Link as LinkIcon, Image as ImageIcon, FileSpreadsheet, BarChart3 } from 'lucide-react';
+import { Shield, LogOut, Upload, FileText, Search, History, Settings, Mail, CheckCircle, XCircle, Key, Eye, EyeOff, Server, Link as LinkIcon, Image as ImageIcon, FileSpreadsheet, BarChart3 } from 'lucide-react';
 import ChartsView from './ChartsView';
 import ScoreInfoNote from '../components/ScoreInfoNote';
 interface DashboardProps {
@@ -625,7 +625,7 @@ export default function Dashboard({ userName, onLogout }: DashboardProps) {
               <div>
                 <h1 className="text-3xl font-bold text-white mb-2">Analysis History</h1>
                 <p className="text-slate-400 mb-2">Past analyses. Click any row to view details.</p>
-                <ScoreInfoNoteCompact />
+                <ScoreInfoNote variant="short" />
               </div>
               <div className="flex items-center gap-3">
                 <input

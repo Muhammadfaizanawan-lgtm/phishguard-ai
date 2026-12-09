@@ -1,36 +1,29 @@
 import { Info } from 'lucide-react';
 
-export const RISK_THRESHOLDS = {
-  LOW_MAX: 29,
-  MEDIUM_MAX: 59,
-  HIGH_MIN: 60,
-};
-
-export function ScoreInfoNote() {
+export default function ScoreInfoNote({ variant = 'full' }: { variant?: 'full' | 'short' }) {
   return (
-    <div className="flex items-start gap-2 mt-2 text-xs text-slate-500">
-      <Info className="h-3.5 w-3.5 mt-0.5 shrink-0 text-slate-500" />
-      <p className="leading-relaxed">
-        <span className="text-slate-400 font-medium">How this score is calculated:</span>{' '}
-        Rule-based analysis of weighted indicators (urgency language, credential requests,
-        link/URL features, attachments, and file-specific signals such as macros or embedded
-        scripts). Score 0-100: Low 0-{RISK_THRESHOLDS.LOW_MAX}, Medium{' '}
-        {RISK_THRESHOLDS.LOW_MAX + 1}-{RISK_THRESHOLDS.MEDIUM_MAX}, High{' '}
-        {RISK_THRESHOLDS.HIGH_MIN}+. This is a prototype; machine-learning detection will be
-        added in future versions.
+    <div className="flex items-start gap-2 p-3 bg-slate-900/50 border border-slate-800 rounded-lg">
+      <Info className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
+      <p className="text-xs text-slate-500 leading-relaxed">
+        {variant === 'full' ? (
+          <>
+            <strong className="text-slate-400">How this score is calculated:</strong> Rule-based analysis of weighted indicators (urgency language, credential requests, link/URL features, attachments, and file-specific signals such as macros or embedded scripts). Score 0-100: Low 0-29, Medium 30-59, High 60+. This is a prototype; machine-learning detection will be added in future versions.
+          </>
+        ) : (
+          <>
+            Risk levels are based on rule-based indicators (prototype). AI/ML-based detection is planned for future versions.
+          </>
+        )}
       </p>
     </div>
   );
 }
 
+// Compact version (agar kahin use ho raha hai toh)
 export function ScoreInfoNoteCompact() {
   return (
-    <div className="flex items-center gap-2 text-xs text-slate-500">
-      <Info className="h-3.5 w-3.5 shrink-0" />
-      <p>
-        Risk levels are based on rule-based indicators (prototype). AI/ML-based detection is
-        planned for future versions.
-      </p>
-    </div>
+    <p className="text-xs text-slate-500 italic">
+      Risk levels are based on rule-based indicators (prototype). AI/ML-based detection is planned for future versions.
+    </p>
   );
 }
