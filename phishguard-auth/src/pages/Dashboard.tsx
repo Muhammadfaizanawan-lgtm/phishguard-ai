@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Shield, LogOut, Upload, FileText, Search, History, Settings, Mail, CheckCircle, XCircle, Key, Eye, EyeOff, Server, Clock, Link as LinkIcon, Image as ImageIcon, FileSpreadsheet, BarChart3 } from 'lucide-react';
 import ChartsView from './ChartsView';
-import { ScoreInfoNote, ScoreInfoNoteCompact } from '../components/ScoreInfoNote';
-
+import ScoreInfoNote from '../components/ScoreInfoNote';
 interface DashboardProps {
   userName: string;
   onLogout: () => void;
