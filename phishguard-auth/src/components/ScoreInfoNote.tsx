@@ -18,12 +18,3 @@ export default function ScoreInfoNote({ variant = 'full' }: { variant?: 'full' |
     </div>
   );
 }
-
-// Compact version (agar kahin use ho raha hai toh)
-export function ScoreInfoNoteCompact() {
-  return (
-    <p className="text-xs text-slate-500 italic">
-      Risk levels are based on rule-based indicators (prototype). AI/ML-based detection is planned for future versions.
-    </p>
-  );
-}
